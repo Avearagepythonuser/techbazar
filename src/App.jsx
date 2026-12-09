@@ -4,7 +4,9 @@ import { Products } from './pages/Products'
 import { Layout } from './components/Layout'
 import { Login } from './pages/Login'
 import { Home } from './pages/Home'
-import { UserProvider } from './context/userContext'
+import { UserProvider } from './context/UserContext'
+import { AddProduct } from './pages/AddProduct'
+import { CategProvider } from './context/CategContext'
 
 function App() {
 
@@ -14,15 +16,18 @@ function App() {
     children: [
       { index: true, element: <Home /> },
       { path: "products", element: <Products /> },
-      { path: "login", element: <Login /> }
+      { path: "login", element: <Login /> },
+      { path: "addProduct", element: <AddProduct /> }
     ]
   }])
 
 
   return (
-    <UserProvider>
-      <RouterProvider router={myRouter} />
-    </UserProvider>
+    <CategProvider>
+      <UserProvider>
+        <RouterProvider router={myRouter} />
+      </UserProvider>
+    </CategProvider>
   )
 }
 

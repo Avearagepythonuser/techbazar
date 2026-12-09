@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from "react-router";
 import { FiLogIn } from "react-icons/fi";
 import { GrTechnology } from "react-icons/gr";
 import { useContext } from "react";
-import { UserContext } from "../context/userContext";
+import { UserContext } from "../context/UserContext";
 import { FiLogOut } from "react-icons/fi";
 import { FaRegUserCircle } from "react-icons/fa";
 
@@ -16,8 +16,6 @@ export function Header() {
         navigate("/")
     }
 
-    console.log(user)
-
     return (
         <header className="flex bg-slate-800 p-4 items-center justify-between text-white">
             <GrTechnology />
@@ -27,6 +25,7 @@ export function Header() {
 
                 {isLoggedIn ?
                     <>
+                        <NavLink to="/addProduct" className={navLinkClass}>Hírdetés feladása</NavLink>
                         <div className="w-10 rounded-full">
                             <img className="rounded-full" alt="user" src={user.photoURL.trim()} />
                         </div>
