@@ -7,6 +7,7 @@ import { Home } from './pages/Home'
 import { UserProvider } from './context/UserContext'
 import { AddProduct } from './pages/AddProduct'
 import { CategProvider } from './context/CategContext'
+import { ProtectedRoute } from './components/ProtectedRoute'
 
 function App() {
 
@@ -17,7 +18,11 @@ function App() {
       { index: true, element: <Home /> },
       { path: "products", element: <Products /> },
       { path: "login", element: <Login /> },
-      { path: "addProduct", element: <AddProduct /> }
+      {
+        element: <ProtectedRoute />, children: [
+          { path: "addProduct", element: <AddProduct /> }
+        ]
+      }
     ]
   }])
 

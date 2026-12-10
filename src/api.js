@@ -1,5 +1,8 @@
 import { addDoc, collection, doc, getDoc, getDocs, serverTimestamp, setDoc } from "firebase/firestore"
 import { db } from "./firebase"
+import axios from "axios"
+
+const BACKEND_BASE_URL = "http://localhost:3000/api/"
 
 export const getCategories = async () => {
     try {
@@ -44,11 +47,22 @@ export const saveUser = async (user) => {
     }
 }
 
-export const addProduct = async (product)=> {
+export const addProduct = async (product) => {
     try {
-        const docRef = await addDoc(collection(db, "products"), {...product, createdAt: serverTimestamp()})
+        const docRef = await addDoc(collection(db, "products"), { ...product, createdAt: serverTimestamp() })
         return docRef
     } catch (error) {
         console.log(error)
     }
 }
+
+export const uploadFiles = async (images) => {
+    const formData = new FormData()
+    images.map(img => formData.append("images", img))
+    try {
+        return (await axios.post(BACKEND_BASE_URL + "upload", formData)).data
+    } catch (error) {
+        console.log(error)
+    }
+}
+

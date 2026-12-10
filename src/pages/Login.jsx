@@ -1,5 +1,5 @@
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { auth } from "../firebase";
 import { saveUser } from "../api";
 
@@ -8,12 +8,13 @@ const provider = new GoogleAuthProvider()
 export function Login() {
 
     const navigate = useNavigate()
+    const location = useLocation()
 
     const handleLogin = async ()=> {
         try {
             const result = await signInWithPopup(auth, provider)
             const success = await saveUser(result.user)
-            if (success) navigate("/");
+            if (success) navigate(location.state?.from ?? "/", { replace: true });
             else console.log("Nem sikerült az user mentése")
         } catch (error) {
             console.log("Bejelentkezési hiba: ", error);
